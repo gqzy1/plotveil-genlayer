@@ -1,0 +1,21 @@
+{
+  "method": "curate",
+  "examples": [
+    [
+      "The gardener is the thief",
+      "The missing crown is fake",
+      "The queen is alive",
+      "The music is beautiful.",
+      "The crown turns out to be counterfeit.",
+      "The gardener stole it."
+    ],
+    [
+      "The gardener is the thief",
+      "The missing crown is fake",
+      "The queen is alive",
+      "The queen is alive.",
+      "The gardener is the thief."
+    ]
+  ],
+  "rule": "First three lines define twists in chapter order. Following reviews get the latest chapter disclosed, or 0 for none."
+}

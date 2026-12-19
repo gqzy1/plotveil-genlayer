@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Plotveil</title
+  ><link rel="stylesheet" href="./style.css" />
+  <body>
+    <nav>
+      <b>Plotveil</b><a id="address">61999 ↗</a
+      ><button id="wallet">Connect wallet</button>
+    </nav>
+    <header>
+      <div aria-hidden="true">
+        <i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i
+        ><i style="--i: 3"></i><i style="--i: 4"></i><i style="--i: 5"></i
+        ><i style="--i: 6"></i><i style="--i: 7"></i><i style="--i: 8"></i
+        ><i style="--i: 9"></i><i style="--i: 10"></i><i style="--i: 11"></i
+        ><i style="--i: 12"></i><i style="--i: 13"></i><i style="--i: 14"></i
+        ><i style="--i: 15"></i><i style="--i: 16"></i><i style="--i: 17"></i
+        ><i style="--i: 18"></i><i style="--i: 19"></i><i style="--i: 20"></i
+        ><i style="--i: 21"></i>
+      </div>
+      <h1>Read between<br />the reveals.</h1>
+    </header>
+    <aside><span id="status" role="status"></span> <a id="receipt"></a></aside>
+    <main>
+      <section>
+        <small>01 / MANUSCRIPT</small>
+        <p>
+          Enter three chapter twists in order, then 2–6 review lines. Reveal
+          only what readers have reached. 200 characters per line. All inputs
+          become public.
+        </p>
+        <textarea aria-label="Entries" id="input"></textarea>
+        <div>
+          <button id="reset">Sample</button>
+          <button id="example">Blocked example</button>
+        </div>
+        <button class="main" id="submit">Compile editions ↗</button>
+      </section>
+      <section>
+        <small id="badge">PUBLIC RECORD</small
+        ><label
+          >Reading progress
+          <input id="chapter" type="range" min="0" max="3" value="0"
+        /></label>
+        <div id="results"></div>
+        <button id="seal" hidden>Seal this decision</button>
+        <details>
+          <summary>Inspect public inputs & proof</summary>
+          <pre id="raw"></pre>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <input id="key" aria-label="Record key" /><button id="lookup">
+        Read final
+      </button>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
