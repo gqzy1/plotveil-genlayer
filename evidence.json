@@ -1,29 +1,33 @@
 {
-  "owner": "0xe859f7cb875bf725f00410329bbc1290aeec95b3",
-  "sha256": "63c6eac9a882f795bd08c040204616934b6292b056ef0fe7c8fb0f3d34ef8116",
-  "deploy": "0x5f85f95235f8dce2a9769dcc02d061d8a21eba4c57f2594036edc3021fa73805",
-  "address": "0xEEdfa160900e8ec596FE309C8D90C28362BAAb1c",
-  "entry0": "0x60673c46fd60d1ff77ba3d98d77bd4f496ef760ee28c687b8fbb8e74cc56e3e6",
-  "entry1": "0x1402391f341c3c40fea913d61bec6fb1c1ba388720362b0f234646211a0ce346",
-  "seal": "0x64b4d8f6e9b7c19a1160ed31f77c089416fb61e2bab0a944edca8ed131fe337f",
-  "duplicate": "0x31fae30c0b373c8d8a611cf0cc3139e07e85ac3f5694b13da5e6287516d58f6f",
-  "blocked": "0x5b261c39b6a9125565c651965df4e6b3e9cb3e42e39dd40e35bf02b5adb14d4f",
+  "peer": "0xe46a43872a3f36cf0abab16b03a26c185f72570c",
+  "owner": "0x451de34d654d2ca424f7e7819adf6cf142471add",
+  "sha256": "ccd54faa16ab9b3572ec0c1cc35c0f80c7ddc0170faf81d140f43090e56440a2",
+  "deploy": "0x0ab51f4b10b044e89b1050c0683e661d4efad8d9916300ca8801537576e2b4c8",
+  "address": "0x15b466A180cD1E518e7Faea917a9Fb4D5f76fbE9",
+  "open0": "0x8e9317955e668d76dee135181e1ced0e6805489529f6e1bb7c9589d7ab10f573",
+  "review0": "0x6e9857b908ae6c28309dabbf7e8af88ef60edbd6e6dab4e9d3fbb89aab63131f",
+  "act0": "0xa6ba206b37d383fca2e52754efada1aa756d69b90423162ba640649e243a4fd6",
+  "open1": "0x3a79ce72066d1700ed52f09141ec47a39e635053552be0e73e875654440fe8cd",
+  "review1": "0x59e93bf09e186d71fb53b30b73f2a3b5f909a94b574d2007854f20f437b15ed0",
+  "act1": "0xeae0ed306a96f40ebc0d4462b2bcb320831d890b1ad95ad338204c3dfa7dba72",
+  "wrongRole": "0xd21cb8e01df07d6b3c5331bbdf8d61d276cba66a77ee80e865344a8e92bd0c80",
   "states": [
     {
-      "source": [
-        "The gardener is the thief",
-        "The missing crown is fake",
-        "The queen is alive",
-        "The music is beautiful.",
-        "The crown turns out to be counterfeit.",
-        "The gardener stole it."
+      "owner": "0x451de34d654d2ca424f7e7819adf6cf142471add",
+      "peer": "0xe46a43872a3f36cf0abab16b03a26c185f72570c",
+      "first": [
+        "The gardener stole the crown",
+        "The crown is fake",
+        "The queen survived"
       ],
-      "codes": [
-        "0",
-        "2",
-        "1"
+      "status": "PUBLISHED",
+      "second": [
+        "The prose is beautiful.",
+        "The crown was a counterfeit.",
+        "The gardener took the crown."
       ],
       "proof": {
+        "status": "CLEARED",
         "editions": [
           [
             0
@@ -42,28 +46,24 @@
             1,
             2
           ]
-        ],
-        "withheld": [
-          1,
-          2
-        ],
-        "ready": true
-      },
-      "status": "SEALED"
+        ]
+      }
     },
     {
-      "source": [
-        "The gardener is the thief",
-        "The missing crown is fake",
-        "The queen is alive",
-        "The queen is alive.",
-        "The gardener is the thief."
+      "owner": "0x451de34d654d2ca424f7e7819adf6cf142471add",
+      "peer": "0xe46a43872a3f36cf0abab16b03a26c185f72570c",
+      "first": [
+        "The gardener stole the crown",
+        "The crown is fake",
+        "The queen survived"
       ],
-      "codes": [
-        "3",
-        "1"
+      "status": "WITHHELD",
+      "second": [
+        "The queen is alive.",
+        "The gardener stole the crown."
       ],
       "proof": {
+        "status": "WITHHELD",
         "editions": [
           [],
           [
@@ -76,14 +76,8 @@
             0,
             1
           ]
-        ],
-        "withheld": [
-          0,
-          1
-        ],
-        "ready": false
-      },
-      "status": "BLOCKED"
+        ]
+      }
     }
   ]
 }

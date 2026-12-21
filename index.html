@@ -28,16 +28,27 @@
       <section>
         <small>01 / MANUSCRIPT</small>
         <p>
-          Enter three chapter twists in order, then 2–6 review lines. Reveal
-          only what readers have reached. 200 characters per line. All inputs
-          become public.
+          Author · Enter three chapter twists, one per line. All submissions are
+          public. Maximum 400 characters per line.
         </p>
         <textarea aria-label="Entries" id="input"></textarea>
         <div>
           <button id="reset">Sample</button>
           <button id="example">Blocked example</button>
         </div>
-        <button class="main" id="submit">Compile editions ↗</button>
+        <label
+          >Counterparty wallet<input
+            id="peer"
+            placeholder="0x…"
+            autocomplete="off"
+        /></label>
+        <button class="main" id="submit">Register & invite ↗</button>
+        <p>
+          Reviewer · Load your invitation using the record key below. Submit 2–6
+          lines, one per entry.
+        </p>
+        <textarea id="response" aria-label="Response"></textarea>
+        <button id="reply" hidden>Submit for consensus</button>
       </section>
       <section>
         <small id="badge">PUBLIC RECORD</small
@@ -46,7 +57,9 @@
           <input id="chapter" type="range" min="0" max="3" value="0"
         /></label>
         <div id="results"></div>
-        <button id="seal" hidden>Seal this decision</button>
+        <button id="seal" hidden>Publish editions</button
+        ><button hidden id="extra">Withdraw publication</button>
+        <p id="loaded"></p>
         <details>
           <summary>Inspect public inputs & proof</summary>
           <pre id="raw"></pre>

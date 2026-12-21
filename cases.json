@@ -1,21 +1,35 @@
 {
-  "method": "curate",
+  "start": "register_story",
+  "review": "submit_reviews",
+  "action": "publish",
   "examples": [
     [
-      "The gardener is the thief",
-      "The missing crown is fake",
-      "The queen is alive",
-      "The music is beautiful.",
-      "The crown turns out to be counterfeit.",
-      "The gardener stole it."
+      [
+        "The gardener stole the crown",
+        "The crown is fake",
+        "The queen survived"
+      ],
+      [
+        "The prose is beautiful.",
+        "The crown was a counterfeit.",
+        "The gardener took the crown."
+      ]
     ],
     [
-      "The gardener is the thief",
-      "The missing crown is fake",
-      "The queen is alive",
-      "The queen is alive.",
-      "The gardener is the thief."
+      [
+        "The gardener stole the crown",
+        "The crown is fake",
+        "The queen survived"
+      ],
+      [
+        "The queen is alive.",
+        "The gardener stole the crown."
+      ]
     ]
   ],
-  "rule": "First three lines define twists in chapter order. Following reviews get the latest chapter disclosed, or 0 for none."
+  "status": [
+    "CLEARED",
+    "WITHHELD"
+  ],
+  "active": "PUBLISHED"
 }

@@ -1,0 +1,89 @@
+{
+  "owner": "0xe859f7cb875bf725f00410329bbc1290aeec95b3",
+  "sha256": "63c6eac9a882f795bd08c040204616934b6292b056ef0fe7c8fb0f3d34ef8116",
+  "deploy": "0x5f85f95235f8dce2a9769dcc02d061d8a21eba4c57f2594036edc3021fa73805",
+  "address": "0xEEdfa160900e8ec596FE309C8D90C28362BAAb1c",
+  "entry0": "0x60673c46fd60d1ff77ba3d98d77bd4f496ef760ee28c687b8fbb8e74cc56e3e6",
+  "entry1": "0x1402391f341c3c40fea913d61bec6fb1c1ba388720362b0f234646211a0ce346",
+  "seal": "0x64b4d8f6e9b7c19a1160ed31f77c089416fb61e2bab0a944edca8ed131fe337f",
+  "duplicate": "0x31fae30c0b373c8d8a611cf0cc3139e07e85ac3f5694b13da5e6287516d58f6f",
+  "blocked": "0x5b261c39b6a9125565c651965df4e6b3e9cb3e42e39dd40e35bf02b5adb14d4f",
+  "states": [
+    {
+      "source": [
+        "The gardener is the thief",
+        "The missing crown is fake",
+        "The queen is alive",
+        "The music is beautiful.",
+        "The crown turns out to be counterfeit.",
+        "The gardener stole it."
+      ],
+      "codes": [
+        "0",
+        "2",
+        "1"
+      ],
+      "proof": {
+        "editions": [
+          [
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "withheld": [
+          1,
+          2
+        ],
+        "ready": true
+      },
+      "status": "SEALED"
+    },
+    {
+      "source": [
+        "The gardener is the thief",
+        "The missing crown is fake",
+        "The queen is alive",
+        "The queen is alive.",
+        "The gardener is the thief."
+      ],
+      "codes": [
+        "3",
+        "1"
+      ],
+      "proof": {
+        "editions": [
+          [],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "withheld": [
+          0,
+          1
+        ],
+        "ready": false
+      },
+      "status": "BLOCKED"
+    }
+  ]
+}

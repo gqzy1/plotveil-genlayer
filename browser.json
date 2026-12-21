@@ -1,5 +1,7 @@
 {
-  "submit": "https://explorer-studio.genlayer.com/tx/0xf0d992a799f1367361834643077da7c24ee134174191019c651f119c592386f3",
-  "key": "0xf3dfe67f20440cc927e5e0e137f10a6c3980c5af/mxuy2bmg",
-  "seal": "https://explorer-studio.genlayer.com/tx/0xdb353d1b8de9a31f3bebc2ea495aff71495bcea0c45972249b487f13d2352fd7"
+  "peer": "0x01fa8d1a67953a4f17a0fc4688f0426e2d927540",
+  "submit": "https://explorer-studio.genlayer.com/tx/0x135f12a7bd7583185bcb994024f421d9fedb09167eb9761ea724d72c9fd8371b",
+  "key": "0x525c9c41616ab6d9a56f72d515e0e6386bc43c13/mxxeb625",
+  "reply": "https://explorer-studio.genlayer.com/tx/0x3e31fc82c374eed6702a0ec06aede3b395e353d2475bc1ffb6836f794ccda464",
+  "seal": "https://explorer-studio.genlayer.com/tx/0xb23c8989067599c68076ba56277f98aaed55dac8660f838f7f7a6dca46b44525"
 }

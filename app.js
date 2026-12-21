@@ -16,20 +16,26 @@ window.addEventListener("eip6963:announceProvider", (e) =>
 );
 window.dispatchEvent(new Event("eip6963:requestProvider"));
 
-$("input").value = spec.examples[0].join("\n");
-$("example").onclick = () => {
-  $("input").value = spec.examples[1].join("\n");
-};
-$("reset").onclick = () => {
-  $("input").value = spec.examples[0].join("\n");
-};
+function sample(i) {
+  $("input").value = spec.examples[i][0].join("\n");
+  $("response").value = spec.examples[i][1].join("\n");
+}
+sample(0);
+$("example").onclick = () => sample(1);
+$("reset").onclick = () => sample(0);
 $("address").href = "https://explorer-studio.genlayer.com/address/" + address;
 function sync() {
-  $("seal").hidden = !(
-    signer &&
-    key?.startsWith(signer.account.address.toLowerCase() + "/") &&
-    record?.status === "OPEN"
+  const account = signer?.account.address.toLowerCase();
+  const mine = account && account === record?.owner;
+  const invited = account && account === record?.peer;
+  $("seal").hidden = !(mine && record.status === spec.status[0]);
+  $("reply").hidden = !(invited && record.status === "PENDING");
+  $("extra").hidden = !(
+    (mine || invited) &&
+    ["PUBLISHED", "CLEARED"].includes(record.status)
   );
+  for (const id of ["seal", "reply", "extra"]) $(id).disabled = busy;
+  $("loaded").textContent = key ? "Actions apply to " + key : "";
   $("wallet").disabled = busy;
   $("lookup").disabled = busy;
   $("submit").disabled = !signer || busy;
@@ -42,7 +48,11 @@ async function run(fn) {
     await fn();
   } catch (e) {
     message(
-      (e.code === 4001 ? "Signature declined" : e.message) +
+      (e.code === 4001
+        ? "Signature declined"
+        : /429/.test(e.message)
+          ? "StudioNet rate limit"
+          : e.message.split("Request body")[0].slice(0, 160)) +
         " · Check receipt before retrying.",
     );
   } finally {
@@ -81,19 +91,26 @@ function render() {
     }
     box.append(div);
   };
-  const { source, proof, codes } = record;
-  if (proof.unclear)
-    add(
-      "Unclear · revise lines",
-      proof.unclear.map((i) => source[i + 3]),
-    );
+  const { first, second, proof, status } = record;
+  if (!proof) add("Chapter references (public)", first);
+  if (!proof)
+    add("Waiting for counterparty", [
+      record.peer,
+      "Share this record key",
+      key,
+    ]);
+  else if (status === "REVIEW")
+    add("Inconclusive", ["Open a new record with clearer evidence."]);
+  else if (status === "WITHDRAWN") add("Publication withdrawn", []);
   else {
-    const n = +$("chapter").value;
+    const n = Number($("chapter").value);
+    const lines = proof.editions[n];
     add(
-      n ? "Through chapter " + n : "Before reading",
-      proof.editions[n]
-        .map((i) => source[i + 3])
-        .concat([codes.length - proof.editions[n].length + " hidden"]),
+      (status === "PUBLISHED" ? "Published" : "Preview") + " · Chapter " + n,
+      [
+        ...lines.map((i) => second[i]),
+        second.length - lines.length + " withheld",
+      ],
     );
   }
   $("raw").textContent = JSON.stringify(record, null, 2);
@@ -134,26 +151,38 @@ async function send(method, args, id) {
   message("Execution successful");
   await load(id);
 }
+function payload(id, low, high) {
+  const data = $(id)
+    .value.split("\n")
+    .map((t) => t.trim())
+    .filter(Boolean);
+  if (
+    data.length < low ||
+    data.length > high ||
+    data.some((t) => t.length > 400)
+  )
+    throw Error(
+      "Expected " + low + "–" + high + " lines up to 400 characters each",
+    );
+  return JSON.stringify(data);
+}
 $("submit").onclick = () =>
   run(async () => {
-    const data = $("input")
-      .value.split("\n")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (
-      data.length < 5 ||
-      data.length > 9 ||
-      data.some((s) => s.length > 200)
-    )
-      throw Error("Check line count and length");
+    const peer = $("peer").value.trim().toLowerCase();
+    const owner = signer.account.address.toLowerCase();
+    if (!/^0x[0-9a-f]{40}$/.test(peer) || peer === owner || /^0x0+$/.test(peer))
+      throw Error("Enter a different wallet address");
     const tag = Date.now().toString(36);
     await send(
-      spec.method,
-      [tag, JSON.stringify(data)],
-      signer.account.address.toLowerCase() + "/" + tag,
+      spec.start,
+      [tag, peer, payload("input", 3, 3)],
+      owner + "/" + tag,
     );
   });
-$("seal").onclick = () => run(() => send("seal", [key], key));
+$("reply").onclick = () =>
+  run(() => send(spec.review, [key, payload("response", 2, 6)], key));
+$("seal").onclick = () => run(() => send(spec.action, [key], key));
+$("extra").onclick = () => run(() => send("withdraw", [key], key));
 $("key").value = owner + "/case0";
 sync();
 try {

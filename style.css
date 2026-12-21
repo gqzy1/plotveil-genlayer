@@ -185,3 +185,27 @@ label input {
   vertical-align: middle;
   accent-color: #ae3326;
 }
+
+#peer {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+}
+#loaded,
+article {
+  overflow-wrap: anywhere;
+}
+#loaded {
+  font-size: 13px;
+}
+textarea {
+  height: 125px;
+}
+#extra,
+#reply {
+  width: 100%;
+  margin-top: 12px;
+}
+[hidden] {
+  display: none !important;
+}
